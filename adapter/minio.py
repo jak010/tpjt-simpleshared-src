@@ -3,7 +3,7 @@ from functools import cached_property
 import minio
 
 
-class MinIOFileStore:
+class MinIOClient:
     DATA_LENGTH = -1 # unkown file size
     PART_SIZE = 5 * 1024 * 1024  # 5MB
 

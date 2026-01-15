@@ -18,3 +18,17 @@
 ## Execute
 
 - uv run uvicorn src.main:Application --factory
+
+# Enviornment
+
+##  ENV
+- `.env`
+    ```shell
+    # BASE
+    PROFILE=dev
+    
+    # MINIO
+    MINIO_ENDPOINT=localhost:9000
+    MINIO_ACCESS_KEY=minioadmin
+    MINIO_SECRET_KEY=minioadmin
+    ```

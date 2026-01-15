@@ -1,0 +1,8 @@
+[MINIO]
+ACCESS_KEY = "minioadmin"
+SECRET_KEY = "minioadmin"
+ENDPOINT = "localhost:9000"
+SECURE = false
+
+[PROFILE]
+NAME = "dev"

@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from .apis import storage
 from .ioc import binder
+from .ioc.binder import Binder
 
 
 class Application:
@@ -16,7 +17,9 @@ class Application:
             version=self.VERSION
         )
 
+        self.binder = Binder()
+
     async def __call__(self, *args, **kwargs):
-        binder.binding()
+        self.binder.binding()
         self.app.include_router(storage.router)
         await self.app(*args, **kwargs)

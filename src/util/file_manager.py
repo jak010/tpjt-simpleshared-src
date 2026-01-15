@@ -2,23 +2,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from dependency_injector.wiring import Provide, inject
-
-from src.ioc.containers import AdapterContainer
-
 if TYPE_CHECKING:
-    from adapter.minio import MinIOFileStore
+    from adapter.minio import MinIOClient
 
 
-class FileManager:
+class AbstractFileStorage:
+    def upload(self, bucket_name, saved_file_name, upload_file, content_type):
+        raise NotImplementedError
 
-    @inject
-    def __init__(
-            self,
-            storage: MinIOFileStore = Provide[AdapterContainer.minio_file_store]
-    ):
+class MinIOFileManager(AbstractFileStorage):
+
+    def __init__(self,
+                 env: str,
+                 storage: MinIOClient
+                 ):
+        self.root_bucket = env
         self.storage = storage
-        self.root_bucket = "dev"
 
     def upload(self, bucket_name, saved_file_name, upload_file, content_type):
         saved_path = f"/{bucket_name}/{saved_file_name}"
